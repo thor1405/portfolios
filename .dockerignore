@@ -1,0 +1,21 @@
+# keep the build context small and free of secrets
+node_modules
+.next
+out
+.git
+.gitignore
+.vercel
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+.vscode
+.idea
+.DS_Store
+Thumbs.db

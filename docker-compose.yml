@@ -1,0 +1,19 @@
+# Raspberry Pi 5 deployment: `docker compose up -d --build`
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        # set this to your public URL (e.g. the domain behind your Cloudflare Tunnel)
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    image: johan-portfolio:latest
+    container_name: johan-portfolio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+    mem_limit: 512m
