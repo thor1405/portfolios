@@ -110,7 +110,7 @@ export NEXT_PUBLIC_SITE_URL=https://your-domain.com
 docker compose up -d --build    # first build takes a few minutes on the Pi
 ```
 
-The site is now on `http://<pi-ip>:3000`. The container restarts automatically after reboots (`restart: unless-stopped`).
+The site is now on `http://<pi-ip>:7887`. The container restarts automatically after reboots (`restart: unless-stopped`).
 
 **Useful commands:**
 
@@ -125,12 +125,12 @@ docker image prune -f           # clean old images
 
 ```bash
 docker build --build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.com -t portfolio .
-docker run -d --name portfolio -p 3000:3000 --env-file .env --restart unless-stopped portfolio
+docker run -d --name portfolio -p 7887:7887 --env-file .env --restart unless-stopped portfolio
 ```
 
 **Building on a faster machine instead** (optional): `docker buildx build --platform linux/arm64 -t youruser/portfolio:latest --push .`, then `docker pull` on the Pi.
 
-**Exposing it publicly:** the same approach as FinCore ERP. Point a Cloudflare Tunnel (`cloudflared`) at `http://localhost:3000`, or put Nginx in front as a reverse proxy. Nothing needs to be port-forwarded on your router.
+**Exposing it publicly:** the same approach as FinCore ERP. Point a Cloudflare Tunnel (`cloudflared`) at `http://localhost:7887`, or put Nginx in front as a reverse proxy. Nothing needs to be port-forwarded on your router.
 
 ## Hardware Lab: using your own board
 
